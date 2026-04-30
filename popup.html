@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>RefFarm</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <span class="logo">🌾 RefFarm</span>
+    <button id="openSettings" title="Settings">⚙</button>
+  </header>
+
+  <main>
+    <div id="emptyState" class="hidden">
+      <div class="empty-icon">📭</div>
+      <p>No referrals sent yet.</p>
+      <p class="empty-sub">Visit a LinkedIn profile and click Connect!</p>
+    </div>
+
+    <ul id="historyList"></ul>
+  </main>
+
+  <footer>
+    <button id="clearHistory" class="clear-btn">Clear history</button>
+    <span id="count"></span>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

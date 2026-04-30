@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RefFarm — Settings</title>
+  <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">🌾 RefFarm</div>
+      <p class="subtitle">Set up your info once, farm referrals forever.</p>
+    </header>
+
+    <form id="settingsForm">
+      <div class="field-group">
+        <label for="myName">Your Name</label>
+        <input type="text" id="myName" placeholder="e.g. Will Zhang" autocomplete="off">
+      </div>
+
+      <div class="field-group">
+        <label for="school">School</label>
+        <input type="text" id="school" placeholder="e.g. UC Berkeley" autocomplete="off">
+      </div>
+
+      <div class="field-group">
+        <label for="year">Year / Program</label>
+        <input type="text" id="year" placeholder="e.g. 2nd year, junior, MS student" autocomplete="off">
+      </div>
+
+      <div class="field-group">
+        <label for="referralLink">Default Referral Link</label>
+        <input type="url" id="referralLink" placeholder="https://..." autocomplete="off">
+        <span class="hint">Paste your referral/application link here. You can change it any time.</span>
+      </div>
+
+      <div class="field-group">
+        <label for="template">Message Template</label>
+        <textarea id="template" rows="5" spellcheck="false"></textarea>
+        <details class="vars-help">
+          <summary>Available variables</summary>
+          <ul>
+            <li><code>{firstName}</code> — Their first name only</li>
+            <li><code>{theirName}</code> — Their full name</li>
+            <li><code>{myName}</code> — Your name</li>
+            <li><code>{school}</code> — Your school</li>
+            <li><code>{theirSchool}</code> — Their school (extracted from profile)</li>
+            <li><code>{year}</code> — Your year / program</li>
+            <li><code>{company}</code> — Their current company</li>
+            <li><code>{referralLink}</code> — Your referral link</li>
+          </ul>
+        </details>
+        <button type="button" id="resetTemplate" class="link-btn">Reset to default</button>
+      </div>
+
+      <div class="field-group">
+        <label>Live Preview</label>
+        <div id="preview" class="preview-box"></div>
+        <span class="hint">Dummy data: theirName="Jane Doe", company="Google"</span>
+      </div>
+
+      <div class="field-group">
+        <label for="sameSchoolTemplate">Same University Template</label>
+        <span class="hint">Used automatically when their school matches yours.</span>
+        <textarea id="sameSchoolTemplate" rows="5" spellcheck="false"></textarea>
+        <button type="button" id="resetSameSchoolTemplate" class="link-btn">Reset to default</button>
+      </div>
+
+      <div class="field-group">
+        <label>Same University Preview</label>
+        <div id="sameSchoolPreview" class="preview-box preview-box--school"></div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="saveBtn">Save</button>
+        <span id="toast" class="toast hidden">Saved!</span>
+      </div>
+    </form>
+  </div>
+  <script src="settings.js"></script>
+</body>
+</html>
